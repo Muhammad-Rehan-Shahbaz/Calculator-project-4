@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link
+      rel="shortcut icon"
+      href="/assets/calculator-white.svg"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="media.css" />
+  </head>
+  <body>
+    <nav id="navbar">Calculator</nav>
+    <div class="calculator">
+      <header>
+        <button class="historyButton" onclick="toggleHistoryButton()">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+        </button>
+        <p class="headertext">PERFORM YOUR CALCUATIONS</p>
+        <div id="historySidebar" class="history-sidebar">
+          <div class="history-header">
+            <button onclick="toggleHistoryButton()">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h5>Calculation History</h5>
+          </div>
+          <div class="history-body">
+            <ul id="historyList"></ul>
+            <button
+              type="button"
+              class="btn btn-warning"
+              onclick="clearHistory()"
+            >
+              Clean History
+            </button>
+          </div>
+        </div>
+      </header>
+      <section id="outputSection">
+        <input
+          id="display"
+          type="text"
+          value=" "
+          placeholder="0"
+          style="text-align: right"
+          readonly
+        />
+      </section>
+      <section id="buttonSection">
+        <div class="row1">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="clearDisplay()"
+          >
+            <i class="fa-solid fa-square-xmark"></i>
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="digitdelete()"
+          >
+            DE
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="displayvalue('%')"
+          >
+            %
+          </button>
+          <button
+            type="button"
+            class="btn btn-warning"
+            onclick="displayvalue('/')"
+          >
+            <i class="fa-solid fa-divide"></i>
+          </button>
+        </div>
+        <div class="row2">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="displayvalue('7')"
+          >
+            7
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="displayvalue('8')"
+          >
+            8
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="displayvalue('9')"
+          >
+            9
+          </button>
+          <button
+            type="button"
+            class="btn btn-warning"
+            onclick="displayvalue('*')"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="row3">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="displayvalue('4')"
+          >
+            4
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="displayvalue('5')"
+          >
+            5
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="displayvalue('6')"
+          >
+            6
+          </button>
+          <button
+            type="button"
+            class="btn btn-warning"
+            onclick="displayvalue('-')"
+          >
+            <i class="fa-solid fa-minus"></i>
+          </button>
+        </div>
+        <div class="row4">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="displayvalue('1')"
+          >
+            1
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="displayvalue('2')"
+          >
+            2
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="displayvalue('3')"
+          >
+            3
+          </button>
+          <button
+            type="button"
+            class="btn btn-warning"
+            onclick="displayvalue('+')"
+          >
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+        <div class="row5">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="displayvalue('00')"
+          >
+            00
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="displayvalue('0')"
+          >
+            0
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="displayvalue('.')"
+          >
+            .
+          </button>
+          <button type="button" class="btn btn-warning" onclick="calculate()">
+            <i class="fa-solid fa-equals"></i>
+          </button>
+        </div>
+      </section>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
